@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vista-go": {
+      "command": "C:\\path\\to\\3dvista-go-mcp.exe",
+      "args": [],
+      "env": {
+        "TDV_INSTALL_DIR": "C:\\Program Files\\3DVista\\3DVista Virtual Tour"
+      }
+    }
+  }
+}

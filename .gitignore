@@ -1,0 +1,23 @@
+# Compiled binaries and build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.test
+dist/
+build/
+
+# Demo / scratch tour outputs & backups
+demo-output/
+*.bak
+*.bak.*.vtp
+*.vtp
+
+# Local environment secrets & IDE files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
