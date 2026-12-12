@@ -1034,9 +1034,15 @@ func TestMCPStdioEndToEndCompiledBinary(t *testing.T) {
 		t.Fatalf("expected valid decoded PNG ImageContent from ai_generate_button over stdio")
 	}
 
-	// 7. Live tool call: app_status (pure-Go Win32 API)
+	// 7. Live tool call: app_status (pure-Go Win32 API; expects error on non-Windows hosts)
 	callApp, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "app_status"})
-	if err != nil || callApp.IsError {
-		t.Fatalf("app_status failed: err=%v res=%+v", err, callApp)
+	if err != nil {
+		t.Fatalf("app_status RPC failed: err=%v", err)
+	}
+	if runtime.GOOS == "windows" && callApp.IsError {
+		t.Fatalf("app_status failed on Windows: res=%+v", callApp)
+	}
+	if runtime.GOOS != "windows" && !callApp.IsError {
+		t.Fatalf("expected non-Windows error from app_status on %s", runtime.GOOS)
 	}
 }
